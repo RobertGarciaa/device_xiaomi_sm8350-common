@@ -33,6 +33,10 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
 
+def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_system' if partition in ['system', 'system_ext', 'product'] else None
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -46,6 +50,9 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.xiaomi.hardware.misys@3.0',
         'vendor.xiaomi.hardware.misys@4.0',
     ): lib_fixup_vendor_suffix,
+    (
+        'libaudiofoundation',
+    ): lib_fixup_system_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
