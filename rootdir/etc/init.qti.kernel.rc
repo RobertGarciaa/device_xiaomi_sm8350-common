@@ -32,6 +32,7 @@
 
 on early-init
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
+    write /proc/sys/walt/sched_boost 1
 
 on init
     # Update scheduler tunables
@@ -77,8 +78,3 @@ on property:sys.boot_completed=1
     write /proc/sys/vm/kswapd_threads 1
 
     start kernel-post-boot
-
-service vendor.msm_irqbalance /vendor/bin/msm_irqbalance -f /system/vendor/etc/msm_irqbalance.conf
-    class core
-    user root
-    group root
