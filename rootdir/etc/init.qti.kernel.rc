@@ -34,14 +34,6 @@ on early-init
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
     write /proc/sys/walt/sched_boost 1
 
-on init
-    # Update scheduler tunables
-    write /dev/cpuctl/foreground/cpu.uclamp.sched_boost_no_override 1
-    write /dev/cpuctl/top-app/cpu.uclamp.sched_boost_no_override 1
-    write /dev/cpuctl/background/cpu.uclamp.colocate 0
-    write /dev/cpuctl/foreground/cpu.uclamp.colocate 0
-    write /dev/cpuctl/top-app/cpu.uclamp.colocate 1
-
 on early-boot
     # Allow subsystem (modem etc) debugging
     write /sys/kernel/boot_adsp/boot 1
@@ -75,6 +67,5 @@ service kernel-post-boot /vendor/bin/sh /vendor/bin/init.kernel.post_boot.sh
 
 on property:sys.boot_completed=1
     write /proc/sys/vm/page-cluster 0
-    write /proc/sys/vm/kswapd_threads 1
 
     start kernel-post-boot
