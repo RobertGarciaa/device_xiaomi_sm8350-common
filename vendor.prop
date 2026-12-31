@@ -229,6 +229,8 @@ ro.vendor.nfc.repair=1
 ro.vendor.se.type=eSE,HCE,UICC
 
 # Perf
+debug.hwui.use_hint_manager=true
+debug.sf.enable_adpf_cpu_hint=true
 ro.vendor.extension_library=libqti-perfd-client.so
 
 # Radio
