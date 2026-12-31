@@ -242,6 +242,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.opengles.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level.xml \
     frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
+# Prebuilt vendor blobs allocate GraphicBuffer with its old 0x100 byte size
+$(call soong_config_set_bool,libui,vendor_legacy_graphic_buffer_layout,true)
+
 # Health
 PRODUCT_PACKAGES += \
     android.hardware.health-service.qti
