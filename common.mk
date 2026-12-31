@@ -426,6 +426,9 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/xiaomi \
     hardware/qcom-caf/common/libqti-perfd-client
 
+# XiaomiRemoteButtons is for Android TV and needs device/lineage/atv
+PRODUCT_SOURCE_ROOT_DIRS += -hardware/xiaomi/packages/RemoteButtons
+
 # Telephony
 PRODUCT_PACKAGES += \
     ims-ext-common \
