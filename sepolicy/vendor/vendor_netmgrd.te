@@ -1,0 +1,5 @@
+# Since 6.13 the kernel checks every netlink message type against the nlmsg
+# permission instead of nlmsg_read and nlmsg_write. netmgrd creates the rmnet
+# links and sets up their addresses, routes, rules, qdiscs and IPsec states.
+allowxperm vendor_netmgrd self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;
+allow vendor_netmgrd self:netlink_xfrm_socket nlmsg;

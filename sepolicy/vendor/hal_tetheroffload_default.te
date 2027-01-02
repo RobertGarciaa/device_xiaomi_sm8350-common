@@ -1,0 +1,4 @@
+# ipacm lists the links and their addresses with getifaddrs(). See
+# vendor_netmgrd.te for the nlmsg permission.
+allow hal_tetheroffload_default self:netlink_route_socket nlmsg;
+allowxperm hal_tetheroffload_default self:netlink_route_socket nlmsg { RTM_GETLINK RTM_GETADDR };
